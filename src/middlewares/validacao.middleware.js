@@ -21,12 +21,31 @@ export function validarLocal(req, res, next) {
   if (typeof cidade !== "string") {
     erros.push("A cidade é obrigatória");
   }
-  
+
   next();
 }
 
 export function validarEvento(req, res, next) {
   // TODO: validar req.body.{titulo, data, vagas, localId}
+  const { titulo, data, vagas, localId} = req.body ?? {};
+  const erros = [];
+
+  if (typeof titulo !== "string") {
+    erros.push("O titulo é obrigatório");
+  }
+
+  if (typeof data !== "string") {
+    erros.push("A data é obrigatória");
+  }
+
+  if(!Number.isInteger(vagas) || vagas <= 0) {
+    erros.push("vagas deve ser inteiro > 0");
+  }
+
+  if(!Number.isInteger(localId) || localId < 1) {
+    erros.push("localId inválido");
+  }
+  
   next();
 }
 

@@ -2,7 +2,10 @@ import { Router } from 'express';
 import { LocaisRepositoryPrisma } from '../repositories/locais.repository.prisma.js';
 import { LocaisService } from '../services/locais.service.js';
 import { LocaisController } from '../controllers/locais.controller.js';
-import { validarLocal } from '../middlewares/validacao.middleware.js';
+import { validarEvento, validarLocal } from '../middlewares/validacao.middleware.js';
+import { EventosRepositoryPrisma } from '../repositories/eventos.repository.prisma.js';
+import { EventosService } from '../services/eventos.service.js';
+import { EventosController } from '../controllers/eventos.controller.js';
 
 // COMPOSITION ROOT + ROTAS. Monte a cadeia (repository -> service -> controller)
 // e declare as rotas abaixo. Ligue os middlewares de validação nos POST.
@@ -25,10 +28,17 @@ export function criarRotas() {
   const locaisService = new LocaisService(locaisRepo);
   const locais = new LocaisController(locaisService);
 
+  const eventosRepo = new EventosRepositoryPrisma();
+  const eventosService = new EventosService(eventosRepo);
+  const eventos = new EventosController(eventosService);
+
   const router = Router();
 
   router.get("/api/locais", locais.listar);
   router.post("/api/locais", validarLocal, locais.criar);
+
+  router.get("/api/eventos", eventos.listarApi)
+  router.post("/api/eventos", validarEvento, eventos.criar);
 
   return router;
 }

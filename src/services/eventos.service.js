@@ -5,4 +5,26 @@ import { AppError } from '../utils/appError.js';
 export class EventosService {
   constructor(repo, locaisRepo) { this.repo = repo; this.locaisRepo = locaisRepo; }
   // TODO: implemente os métodos.
+  async listar() {
+    return this.repo.listarTodos();
+  }
+
+  async buscarPorId(id) {
+    return this.repo.buscarPorId(id);
+  }
+  
+  async criar(dados) {
+
+    const local = await this.locaisRepo.buscarPorId(dados.localId);
+
+    if(!local) {
+      throw new AppError("O local não foi encontrado", 404);
+    }
+
+    if(!dados.titulo) {
+      throw new AppError("O titutlo é obrigatório", 400);
+    }
+
+    return this.repo.criar(dados);
+  }
 }
