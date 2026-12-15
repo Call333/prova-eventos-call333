@@ -29,7 +29,7 @@ export function criarRotas() {
   const locais = new LocaisController(locaisService);
 
   const eventosRepo = new EventosRepositoryPrisma();
-  const eventosService = new EventosService(eventosRepo);
+  const eventosService = new EventosService(eventosRepo, locaisRepo);
   const eventos = new EventosController(eventosService);
 
   const router = Router();
