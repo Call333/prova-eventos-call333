@@ -25,6 +25,10 @@ export class EventosService {
       throw new AppError("O titutlo é obrigatório", 400);
     }
 
+    if(dados.vagas < 1) {
+      throw new AppError("Quantidade de vagas precisa ser maior que 0", 400);
+    }
+
     return this.repo.criar(dados);
   }
 }
