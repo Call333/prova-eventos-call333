@@ -23,6 +23,26 @@ datasource db {
 }
 
 // TODO (núcleo): model Local  { ... }
+
+model Local {
+  id Int @id @default(autoincrement())
+  nome String
+  cidade String
+  evento Evento[]
+
+  @@map("locais")
+}
 // TODO (núcleo): model Evento { ... }
+
+model Evento {
+  id Int @id @default(autoincrement())
+  titulo String
+  data String
+  vagas Int
+  localId Int  @map("local_id")
+  local Local @relation(fields: [localId], references: [id])
+
+  @@map("eventos")
+}
 // TODO (bônus):  model Participante { ... }
 // TODO (bônus):  model Inscricao    { ... }

@@ -1,7 +1,9 @@
 import express from 'express';
 import expressLayouts from 'express-ejs-layouts';
+
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+
 import { criarRotas } from './routes/index.js';
 import { naoEncontrado, middlewareDeErros } from './middlewares/erros.middleware.js';
 

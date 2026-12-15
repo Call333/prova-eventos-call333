@@ -11,6 +11,17 @@
 
 export function validarLocal(req, res, next) {
   // TODO: validar req.body.{nome, cidade}
+  const { nome, cidade} = req.body ?? {};
+  const erros = [];
+
+  if (typeof nome !== "string") {
+    erros.push("O nome é obrigatório");
+  }
+
+  if (typeof cidade !== "string") {
+    erros.push("A cidade é obrigatória");
+  }
+  
   next();
 }
 

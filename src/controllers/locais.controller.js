@@ -3,4 +3,20 @@
 export class LocaisController {
   constructor(service) { this.service = service; }
   // TODO: listar(req,res,next), criar(req,res,next).
+
+  listar = async (req, res, next) => {
+    try {
+      res.json(await this.service.listar());
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  criar = async (req, res, next) => {
+    try {
+      res.status(201).json(await this.service.criar(req.body));
+    } catch (e) {
+      next(e);
+    }
+  }
 }
